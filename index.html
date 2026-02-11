@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💕 What We Gonna Do After? 💕</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Serif+Display&family=Karla:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Intro Screen -->
+      <div class="intro-screen" id="introScreen">
+        <h1>💕 What We Gonna Do After? 💕</h1>
+        <p class="subtitle">A Special Valentine's Game</p>
+        <p class="intro-text">
+          Get ready to test how well you know us! Answer all the questions
+          correctly to unlock a special surprise... 🌹✨
+        </p>
+        <button class="start-btn" onclick="startQuiz()">
+          Start the Adventure
+        </button>
+      </div>
+
+      <!-- Question Screen -->
+      <div class="question-screen hidden" id="questionScreen">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="question-header">
+          <div class="question-number" id="questionNumber">Question 1/4</div>
+          <div class="question-text" id="questionText"></div>
+        </div>
+        <div id="questionContent"></div>
+        <button class="next-btn hidden" id="nextBtn" onclick="checkAnswer()">
+          Submit Answer →
+        </button>
+      </div>
+
+      <!-- Error Screen -->
+      <div class="question-screen hidden" id="errorScreen">
+        <div class="error-screen">
+          <div class="error-text">Oops! Wrong answer >:[</div>
+          <!-- Add your error image source here -->
+          <img
+            src="./pikachu.png"
+            alt="Try again"
+            class="error-image"
+            id="errorImage"
+          />
+          <p class="intro-text">Try again!</p>
+          <button class="retry-btn" onclick="retryQuestion()">
+            Retry Question
+          </button>
+        </div>
+      </div>
+
+      <!-- Final Screen -->
+      <div class="final-screen hidden" id="finalScreen">
+        <div class="final-emoji">💝</div>
+        <div class="final-text">
+          Congratulations my love! 🎉<br />
+          You completed the trivia!<br />
+          Here's your reward...
+        </div>
+        <div class="restaurant-reveal">
+          <div class="restaurant-label">✨ Let's go to... ✨</div>
+          <div class="restaurant-name">Bajin Cafe</div>
+          <div class="restaurant-address">
+            Hongdae, Seoul<br />
+            💍 Let's make rings together!<br />
+            📍 Find us in Hongdae area
+          </div>
+        </div>
+        <p class="intro-text" style="margin-top: 30px">
+          Can't wait to share this moment with you 💕
+        </p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
