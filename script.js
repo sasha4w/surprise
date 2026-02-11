@@ -5,8 +5,8 @@ const questions = [
     gifSrc: "", // Add your GIF source here
     options: [
       { imgSrc: "./gobou.png", correct: true }, // Add Pokémon image source
-      { imgSrc: "./tadmorv.png", correct: false }, // Add Pokémon image source
       { imgSrc: "./pikachu.png", correct: false }, // Add Pokémon image source
+      { imgSrc: "./tadmorv.png", correct: false }, // Add Pokémon image source
     ],
     correctIndex: 0,
   },
@@ -153,7 +153,12 @@ function checkAnswer() {
       isCorrect = question.options[selectedAnswer].correct;
     }
   } else if (question.type === "fill") {
-    const userAnswer = selectedAnswer.toLowerCase().trim();
+    // Transform first letter to lowercase to handle auto-capitalization on mobile
+    let userAnswer = selectedAnswer.trim();
+    if (userAnswer.length > 0) {
+      userAnswer = userAnswer.charAt(0).toLowerCase() + userAnswer.slice(1);
+    }
+    userAnswer = userAnswer.toLowerCase();
     const correctAnswer = question.answer.toLowerCase().trim();
     isCorrect = userAnswer === correctAnswer;
   }
